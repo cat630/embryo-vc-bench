@@ -53,6 +53,8 @@ MODELS_PY = ROOT / ".venv-models" / "Scripts" / "python.exe"
 RECORD_DATE = "2026-11-18"  # Historical W7 evidence record; do not rewrite.
 MANIFEST_DATE = "2026-12-01"  # v0.2.0 public-release manifest.
 RELEASE_VERSION = "0.2.0"
+VERSION_DOI = "10.5281/zenodo.24707969"
+CONCEPT_DOI = "10.5281/zenodo.24433661"
 SEEDS = [0, 1, 2, 3, 4]
 BOOTSTRAP_B = 2000
 
@@ -621,11 +623,13 @@ def build_manifest(plat: dict, figmeta: dict) -> dict:
     man = {
         "schema_version": "release-manifest-v2",
         "release_version": RELEASE_VERSION,
+        "version_doi": VERSION_DOI,
+        "concept_doi": CONCEPT_DOI,
         "record_date": MANIFEST_DATE,
         "note": "v0.2.0 public source release. This file excludes its own hash (self-reference loop) and the generated PNG. Historical W7 evidence remains dated 2026-11-18.",
         "n_files": len(files),
         "files": files,
-        "pending_identifiers": ["v0.2.0 version DOI (not assigned)"],
+        "pending_identifiers": [],
         "refresh_command": "python -c \"import w7_release as w; w.build_manifest({}, {})\"",
     }
     write_if_changed(RELEASE / "RELEASE_MANIFEST.json",

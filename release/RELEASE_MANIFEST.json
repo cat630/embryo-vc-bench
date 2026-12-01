@@ -1,13 +1,15 @@
 {
   "schema_version": "release-manifest-v2",
   "release_version": "0.2.0",
+  "version_doi": "10.5281/zenodo.24707969",
+  "concept_doi": "10.5281/zenodo.24433661",
   "record_date": "2026-12-01",
   "note": "v0.2.0 public source release. This file excludes its own hash (self-reference loop) and the generated PNG. Historical W7 evidence remains dated 2026-11-18.",
   "n_files": 20,
   "files": {
     "CITATION.cff": {
-      "sha256": "11d657936ca86d1fcc246928745758e7e5e6abbd8297a83eb77829d7bd8379a7",
-      "size_bytes": 2703
+      "sha256": "8229e14cbbb918dc13f63aa0ca61f3f103752cd881edc77f479a79498205e3cf",
+      "size_bytes": 2610
     },
     "environment/Dockerfile": {
       "sha256": "a86be1ba6d10a32e4cf908aa0a58afb2a3a91d7d6183cd7068240eedd382216b",
@@ -30,8 +32,8 @@
       "size_bytes": 2213
     },
     "FAIR_selfcheck.md": {
-      "sha256": "231cd20f145bb9d5bdc432538505d4256ef6c686f1a7b49d7c7a57468f6ff39a",
-      "size_bytes": 4837
+      "sha256": "4cb68e6d34ab2c99f438e1db4a7a4996d387e4a62238a3d44b344b9564fa794d",
+      "size_bytes": 4698
     },
     "figure_source_data/ceiling_de_metrics.csv": {
       "sha256": "4b99ca1d94c2db039a2a3738a5691d713e8483c1e4992ae03262796358a2ac45",
@@ -70,12 +72,12 @@
       "size_bytes": 3465
     },
     "metadata.jsonld": {
-      "sha256": "ec7ebfd30fd109f80e84a37730f120949d51084537b6b5932d5e040015b8b752",
-      "size_bytes": 7761
+      "sha256": "bdac2823cd8ac77427cd0755451e7b6c4e8e672a2c6a3cc2ddb4fd3a15090f05",
+      "size_bytes": 8067
     },
     "README.md": {
-      "sha256": "88b902af82146c19a18ff0a2996924e788b51362fdb6358a76fd1e4235c225c0",
-      "size_bytes": 5691
+      "sha256": "557268a5342ebaf27146f33b6fe011c3661cddc78e3d4224828d3d23073452fb",
+      "size_bytes": 5617
     },
     "reproduce.ipynb": {
       "sha256": "89fbab31efd2e7a5c57f1384df4d4469815ea5196136b7f6e1d03c8ef30e8b8a",
@@ -86,8 +88,6 @@
       "size_bytes": 4463
     }
   },
-  "pending_identifiers": [
-    "v0.2.0 version DOI (not assigned)"
-  ],
+  "pending_identifiers": [],
   "refresh_command": "python -c \"import w7_release as w; w.build_manifest({}, {})\""
 }

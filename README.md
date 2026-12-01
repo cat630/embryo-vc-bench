@@ -5,9 +5,9 @@ Runnable, dependency-light core of the benchmark proposed in
 `../virtual-cell-benchmark-manuscript-v0.md`.
 
 > **Current status (1 December 2026): v0.2.0 public source release.**
-> The Zenodo concept DOI is `10.5281/zenodo.24433661` and resolves to the latest
-> archived version; version-specific DOIs are listed by Zenodo. This release adds
-> W9 target-identity/construct-validity diagnostics, three-author metadata and a
+> The v0.2.0 version DOI is `10.5281/zenodo.24707969`; the concept DOI is
+> `10.5281/zenodo.24433661` and resolves to the latest archived version. This
+> release adds W9 target-identity/construct-validity diagnostics, three-author metadata and a
 > separately versioned correction for constant training-mean DES/PDS permutation
 > p-values. Frozen W5/W8 files are preserved.
 > See `RELEASE_NOTES_v0.2.0.md` and `release/README.md` before use or citation.
@@ -88,8 +88,8 @@ python release/reproduce.py                       # frozen table/hash replay
 Corrected outputs are `results/w5_scores_permutation_corrected_v0_2_0.csv` and
 `results/w5_permutation_correction_v0_2_0.json`. W9 remains post hoc,
 exploratory and descriptive, with no new p-values, BH, bootstrap or H2 change.
-Cite the Zenodo concept DOI for the project or the version-specific DOI shown
-by Zenodo for this exact v0.2.0 archive.
+Cite version DOI `10.5281/zenodo.24707969` for this exact v0.2.0 archive or
+concept DOI `10.5281/zenodo.24433661` for the software project.
 
 ## 1. What is implemented now
 
@@ -807,14 +807,14 @@ any restrictions on non-academic use, and recommend a metadata file using
 schema.org `SoftwareSourceCode` / `Dataset` [27]. Before submission:
 
 - [ ] GitHub repository created (public) — **project link to be added here**
-- [ ] Zenodo release minted — **DOI to be added here**
+- [x] Zenodo release minted — `10.5281/zenodo.24707969` (v0.2.0)
 - [ ] `LICENSE` chosen (MIT assumed above; confirm with the institution)
 - [x] Two byte-exact `pip freeze` locks (110 / 102 lines) plus
       `release/environment/environment.yml` and `release/environment/Dockerfile`
       (W7 complete; the Docker path is NOT executed or CI-tested on Linux)
 - [x] `release/metadata.jsonld` (`SoftwareSourceCode` + `Dataset`) and
-      `release/CITATION.cff` (CFF 1.2.0); current v0.2.0 candidate status and
-      unassigned version DOI are documented in section 0 and the release notes
+      `release/CITATION.cff` (CFF 1.2.0); v0.2.0 release status, version DOI
+      `10.5281/zenodo.24707969` and concept DOI are documented in section 0
 - [x] `release/reproduce.py` + `release/reproduce.ipynb`: read-only replay of
       every main table and the Fig 4 source data. **Fig 3 is NOT executable**
       (T1 label transfer needs the τ axis that was never fitted), so no

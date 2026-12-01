@@ -19,11 +19,18 @@
       ],
       "codeRepository": "https://github.com/cat630/embryo-vc-bench",
       "url": "https://github.com/cat630/embryo-vc-bench",
-      "identifier": {
-        "@type": "PropertyValue",
-        "propertyID": "Zenodo concept DOI",
-        "value": "10.5281/zenodo.24433661"
-      },
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Zenodo version DOI",
+          "value": "10.5281/zenodo.24707969"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Zenodo concept DOI",
+          "value": "10.5281/zenodo.24433661"
+        }
+      ],
       "license": "MIT",
       "version": "0.2.0",
       "dateCreated": "2026-11-17",
@@ -32,7 +39,7 @@
         {
           "@type": "PropertyValue",
           "name": "archive status",
-          "value": "PUBLIC SOURCE RELEASE; Zenodo concept DOI 10.5281/zenodo.24433661 resolves to the latest archived version; version-specific DOI assigned separately by Zenodo"
+          "value": "PUBLIC AND ARCHIVED: GitHub v0.2.0; Zenodo version DOI 10.5281/zenodo.24707969; concept DOI 10.5281/zenodo.24433661"
         },
         {
           "@type": "PropertyValue",
@@ -101,11 +108,18 @@
         {"@type": "Person", "name": "Mingpeng ZHAO"}
       ],
       "license": "MIT",
-      "identifier": {
-        "@type": "PropertyValue",
-        "propertyID": "Zenodo concept DOI",
-        "value": "10.5281/zenodo.24433661"
-      },
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Zenodo version DOI",
+          "value": "10.5281/zenodo.24707969"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Zenodo concept DOI",
+          "value": "10.5281/zenodo.24433661"
+        }
+      ],
       "isBasedOn": "https://osf.io/8tzrq/overview",
       "temporalCoverage": "2026-11-17/2026-12-01",
       "variableMeasured": [

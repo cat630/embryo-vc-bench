@@ -23,10 +23,10 @@ authors:
     given-names: "Mingpeng"
     affiliation: "Guangdong Provincial Fertility Hospital (Guangdong Provincial Reproductive Science Institute), NHC Key Laboratory of Male Reproduction and Genetics, Guangzhou 510600, China"
     email: "zhaomp@link.cuhk.edu.hk"
-# Public v0.2.0 source-release metadata. The concept DOI always resolves to
-# the latest Zenodo version; the version-specific DOI is assigned by Zenodo.
+# Public v0.2.0 release metadata with the verified version-specific Zenodo DOI.
 version: "0.2.0"
-doi: "10.5281/zenodo.24433661"  # Concept DOI, not a new v0.2.0 version DOI.
+doi: "10.5281/zenodo.24707969"
+date-released: 2026-12-01
 url: "https://github.com/cat630/embryo-vc-bench"
 license: "MIT"
 repository-code: "https://github.com/cat630/embryo-vc-bench"

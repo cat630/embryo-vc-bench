@@ -1,10 +1,10 @@
 # embryo-vc-bench v0.2.0 — release notes
 
 **Release date:** 1 December 2026  
-**Status:** public source release; Zenodo version archive resolved through the concept DOI.  
+**Status:** public GitHub release and verified public Zenodo archive.  
 **Previous public version:** v0.1.1, DOI `10.5281/zenodo.24433733`.  
 **Concept DOI:** `10.5281/zenodo.24433661` (always resolves to the latest archived version).  
-**Version DOI:** assigned by Zenodo for the archived `v0.2.0` release and listed on its version page.
+**Version DOI:** `10.5281/zenodo.24707969` (this exact v0.2.0 archive).
 
 ## Release purpose
 

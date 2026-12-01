@@ -6,10 +6,10 @@ This package preserves the frozen preregistered W5 analysis and adds the W8/W9
 post hoc construct-validity diagnostics, revised scientific metadata and a
 separately versioned correction for constant training-mean permutation p-values.
 
-> **Archive status:** public source release `v0.2.0`. The Zenodo concept DOI is
-> `10.5281/zenodo.24433661` and resolves to the latest archived version;
-> version-specific DOIs are assigned and listed by Zenodo. The public repository
-> is https://github.com/cat630/embryo-vc-bench. The code licence is MIT;
+> **Archive status:** public release `v0.2.0`, archived at version DOI
+> `10.5281/zenodo.24707969`. The concept DOI `10.5281/zenodo.24433661` resolves
+> to the latest archived version. The public repository is
+> https://github.com/cat630/embryo-vc-bench. The code licence is MIT;
 > restrictions on non-academic use are **none**.
 
 ## What is new in v0.2.0
@@ -107,7 +107,6 @@ release replay. Full scoring instructions remain in the root `README.md`.
 
 ## Public archive and citation
 
-The GitHub tag is `v0.2.0`. The Zenodo concept DOI `10.5281/zenodo.24433661`
-resolves to the latest archived version; use the version-specific DOI displayed
-by Zenodo when citing this exact release. Author CRediT, ORCID verification and
-journal submission remain separate author actions.
+The GitHub tag is `v0.2.0`. Cite version DOI `10.5281/zenodo.24707969` for this
+exact archive or concept DOI `10.5281/zenodo.24433661` for the project. Author
+CRediT, ORCID verification and journal submission remain separate author actions.

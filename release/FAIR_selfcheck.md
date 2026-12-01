@@ -1,20 +1,20 @@
 # FAIR self-check — embryo-vc-bench v0.2.0 (1 December 2026)
 
-**Overall: MET for the public source release; version-specific Zenodo archive
-verification is recorded separately after the automated deposit.** The concept
-DOI is `10.5281/zenodo.24433661`; previous public version v0.1.1 is archived as
+**Overall: MET for the public GitHub and Zenodo v0.2.0 release.** The verified
+version DOI is `10.5281/zenodo.24707969`; the concept DOI is
+`10.5281/zenodo.24433661`. Previous public version v0.1.1 is archived as
 `10.5281/zenodo.24433733`. W9 and the versioned permutation correction are
-included in public source release v0.2.0. The current author list, affiliations,
+included in public release v0.2.0. The current author list, affiliations,
 correspondence and A2023001 funding statement have been supplied for the
 manuscript; CRediT/final-manuscript approval and submission-system ORCID checks
 remain author actions.
 
 | Principle | Criterion | Status | Evidence |
 |---|---|---|---|
-| **F**indable | F1 globally unique persistent identifier | **MET** | Concept DOI `10.5281/zenodo.24433661`; OSF DOI `10.17605/OSF.IO/8TZRQ` identifies the plan; Zenodo assigns version-specific DOIs |
+| **F**indable | F1 globally unique persistent identifier | **MET** | Version DOI `10.5281/zenodo.24707969`; concept DOI `10.5281/zenodo.24433661`; OSF DOI `10.17605/OSF.IO/8TZRQ` identifies the plan |
 | **F** | F2 rich metadata | **MET** | `metadata.jsonld`, `CITATION.cff`, `.zenodo.json`, `RELEASE_MANIFEST.json` and release notes |
 | **F** | F3 metadata include the identifier | **MET with scope label** | The concept DOI is explicitly labelled and is not represented as a version-specific DOI |
-| **F** | F4 indexed in a searchable resource | **MET for source; ZENODO VERSION PENDING VERIFICATION** | Public GitHub release; automated Zenodo version deposit checked after publication |
+| **F** | F4 indexed in a searchable resource | **MET** | Public GitHub release and public Zenodo v0.2.0 record `10.5281/zenodo.24707969` |
 | **A**ccessible | A1 standardised retrieval protocol | **MET for source** | Public HTTPS GitHub and DOI/Zenodo |
 | **A** | A1.1 open, free, universal protocol | **MET** | Public HTTPS, no embargo/paywall |
 | **A** | A1.2 authentication where necessary | **N/A for public outputs** | Public source data only; credentials are used only for repository maintenance |
@@ -42,7 +42,7 @@ remain author actions.
 | Data-accession statement | **MET with conservative wording** | Public-distribution/reuse evidence is not described as institutional legal clearance |
 | COI and AI disclosure | **DRAFT COMPLETE** | Topic-editor recusal and WorkBuddy/Kimi disclosure included; author approval pending |
 | Author/affiliation/correspondence/funding fields | **POPULATED; APPROVAL PENDING** | Three-author metadata and A2023001 statement supplied; no ORCID invented |
-| W9/correction public source archive | **MET; ZENODO VERSION PENDING VERIFICATION** | GitHub v0.2.0; version-specific Zenodo DOI verified after automated deposit |
+| W9/correction public versioned archive | **MET** | GitHub v0.2.0 and Zenodo `10.5281/zenodo.24707969` |
 
 ## Limitations of this self-check
 
