@@ -1,90 +1,93 @@
 {
-  "schema_version": "w7-release-manifest-v1",
-  "record_date": "2026-11-18",
-  "note": "This file does not contain its own hash (self-reference loop). Generated PNGs are excluded.",
+  "schema_version": "release-manifest-v2",
+  "release_version": "0.2.0",
+  "record_date": "2026-12-01",
+  "note": "v0.2.0 public source release. This file excludes its own hash (self-reference loop) and the generated PNG. Historical W7 evidence remains dated 2026-11-18.",
   "n_files": 20,
   "files": {
     "CITATION.cff": {
-      "sha256": "06ffba2476a139619c6704569659c52498521cfa243fc824dcedbdfd64d3e279",
-      "size_bytes": 2278
+      "sha256": "11d657936ca86d1fcc246928745758e7e5e6abbd8297a83eb77829d7bd8379a7",
+      "size_bytes": 2703
     },
     "environment/Dockerfile": {
-      "sha256": "5aa7a5b2027ccd430f072d53782897f0a27c27182a63698eb62d4e492aa70e6b",
-      "size_bytes": 2415
+      "sha256": "a86be1ba6d10a32e4cf908aa0a58afb2a3a91d7d6183cd7068240eedd382216b",
+      "size_bytes": 2460
     },
     "environment/environment.yml": {
-      "sha256": "a8c8d9626e883984966ea92781a11eec2b539db6fee97c47ac2a493be0de1f7d",
-      "size_bytes": 3110
+      "sha256": "b99a8a21c9523050cab447a85dc3ae7718eb38ec676bb25df62e3c2e496179f8",
+      "size_bytes": 3230
     },
     "environment/platform.json": {
-      "sha256": "41a725cde28a04cddbb918492743f999ed6c53196f1b3d4788078ddb1b242c69",
-      "size_bytes": 1662
+      "sha256": "f4176165983359745a0b135993139d588135fc122974f9ae717a3c4fd8734f26",
+      "size_bytes": 1696
     },
     "environment/requirements-main.lock.txt": {
-      "sha256": "684e85abc987d2998e7548eeb29f45e8f06484b9c3c53e91225c7ee5aefe6497",
-      "size_bytes": 2240
+      "sha256": "529c824ae0eaeb349eb511fe40638a4c6ab584a4e12cc863ee6f479255b89c17",
+      "size_bytes": 2355
     },
     "environment/requirements-models.lock.txt": {
-      "sha256": "d4de15c2e1bb15c5598003792ae26d01dbf1f963ebba855f2ec8205b04ae7699",
-      "size_bytes": 2106
+      "sha256": "86bbe490c810eaf1b93ed0f10e7e229443d3ef6d058b622251418ac5892bd840",
+      "size_bytes": 2213
     },
     "FAIR_selfcheck.md": {
-      "sha256": "b8f5f1c50e06ff3ca5806b8cbb482434fad8288b9d73d7c3456eb6527f1d3057",
-      "size_bytes": 5914
+      "sha256": "231cd20f145bb9d5bdc432538505d4256ef6c686f1a7b49d7c7a57468f6ff39a",
+      "size_bytes": 4837
     },
     "figure_source_data/ceiling_de_metrics.csv": {
-      "sha256": "fa5edcb15f180701f22de6322d20e9a0f413c0d0119a7fc9ceeaa9c5a7f0ae62",
-      "size_bytes": 582
+      "sha256": "4b99ca1d94c2db039a2a3738a5691d713e8483c1e4992ae03262796358a2ac45",
+      "size_bytes": 584
     },
     "figure_source_data/fig4_fold_level_scores.csv": {
       "sha256": "397ce31864631c1868a1dfb2ed7421578fb1bd6558c47b81e1b3bd8dbfbf2ed9",
       "size_bytes": 14240
     },
     "figure_source_data/fig4_paired_contrasts.csv": {
-      "sha256": "39a556f800d8e15be5f31b06fef23867c116146503a0920ac38f4e6f9c09767d",
-      "size_bytes": 2758
+      "sha256": "9c7f89d1faf3f1a0a9a6743c73f451d3a5e624e543f3f6be74506d2acd493b00",
+      "size_bytes": 2791
     },
     "figure_source_data/fig4_t2_t3_means.csv": {
-      "sha256": "c218e33b40146d785111ddaee3657fb9ed67a75cd39de6f1d9b8e209f4c83a1b",
-      "size_bytes": 765
+      "sha256": "cd9eb49b1bd085bc32b80813f9e1faa8f9f8caf424eb417214a3247e76c70451",
+      "size_bytes": 774
     },
     "figure_source_data/fig_t2_by_heldout_atlas.csv": {
-      "sha256": "e2536b90774787fed02822a255360f3cbe2754190a9123fa710a084b8b96d5dd",
-      "size_bytes": 1497
+      "sha256": "469e59ee918d9586df3adb011daf176ee798b20fa3e2abc36ac69eb2ca17eb7f",
+      "size_bytes": 1510
     },
     "figure_source_data/SOURCE_INDEX.md": {
-      "sha256": "5d16a583660bc9627e9ea08b55fe5dda38b3c785ed3751df72bf2f54875f64db",
-      "size_bytes": 3640
+      "sha256": "0e91b634359cec5b64d4414c8c821a453e47d23dace7e6c4938791c02c4356eb",
+      "size_bytes": 3912
     },
     "figure_source_data/table1_datasets.csv": {
-      "sha256": "1853c8ec2666e9cff791d4b429b634dfa045adbee8f27353f7b5905cd12b2249",
-      "size_bytes": 27937
+      "sha256": "48599579569a950dabadeb97de5c3693185ac17da4f27d4c7b601ed7ff3a0807",
+      "size_bytes": 27980
     },
     "figure_source_data/table3_validation_layers.csv": {
-      "sha256": "56b5c89a89a562c507beed458cde65b875b1c0161a4e21301c5921cf6026e1e8",
-      "size_bytes": 1055
+      "sha256": "1a1904ec309e038664b909c97b16cc6366e9c8b3066ac70c8a57c8b1e9d946e7",
+      "size_bytes": 1452
     },
     "LICENSE.md": {
-      "sha256": "6282f60f7a1b9650ccdd3996aafaf4a0342fafa61e8ec4f89f926ff9cd29a3d1",
-      "size_bytes": 3436
+      "sha256": "11fc03e7a44928d88d30a4423cd6a82d88eea7e64a275361707d3ccc71d61849",
+      "size_bytes": 3465
     },
     "metadata.jsonld": {
-      "sha256": "d1fc7b2b56c83e347610546faaa96611a4803723191316b28e0c315dbfb62848",
-      "size_bytes": 4700
+      "sha256": "ec7ebfd30fd109f80e84a37730f120949d51084537b6b5932d5e040015b8b752",
+      "size_bytes": 7761
     },
     "README.md": {
-      "sha256": "8167aaaafcf8a5a26969548fc667fac9255b52272827526f79b7979c47eb8271",
-      "size_bytes": 6941
+      "sha256": "88b902af82146c19a18ff0a2996924e788b51362fdb6358a76fd1e4235c225c0",
+      "size_bytes": 5691
     },
     "reproduce.ipynb": {
-      "sha256": "41770a647806d0dcbd834e53858b930562e7ef4724f3be364a533404e17712d0",
-      "size_bytes": 5373
+      "sha256": "89fbab31efd2e7a5c57f1384df4d4469815ea5196136b7f6e1d03c8ef30e8b8a",
+      "size_bytes": 5404
     },
     "reproduce.py": {
-      "sha256": "e3d39f43ffdd660396b35b3424f7b4efd855d3df2235168316ad40e64fd479d7",
-      "size_bytes": 4435
+      "sha256": "73c64137b882f9863353b283f80d257454829897c86021c0c1bbe0f828ef9543",
+      "size_bytes": 4463
     }
   },
-  "pending_identifiers": [],
-  "refresh_command": "python w7_release.py --refresh"
+  "pending_identifiers": [
+    "v0.2.0 version DOI (not assigned)"
+  ],
+  "refresh_command": "python -c \"import w7_release as w; w.build_manifest({}, {})\""
 }

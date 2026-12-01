@@ -5,8 +5,8 @@
       "@type": "SoftwareSourceCode",
       "@id": "#software",
       "name": "embryo-vc-bench",
-      "alternateName": "A preregistered, zero-wet-lab virtual-cell benchmark for early human embryo atlases",
-      "description": "A dependency-light evaluation harness that tests whether zero-shot single-cell foundation models outperform naive baselines on surrogate in-silico perturbations built from public human preimplantation embryo atlases and on published out-of-domain CRISPRi differential-expression tables. All hypotheses, metrics, folds, seeds and falsification thresholds were preregistered on OSF before analysis. The shared latent developmental time axis was never fitted and is not claimed as a result.",
+      "alternateName": "An auditable zero-shot gene-token ablation benchmark for early human embryo atlases",
+      "description": "An evaluation harness for model-specific zero-shot gene-token ablation responses on surrogate tasks built from public early human embryo atlases and on a same-dataset transductive CRISPRi differential-expression evaluation. Frozen preregistered scores are preserved. Post hoc construct-validity diagnostics show that a target-self-only rule reproduces the aggregate four-metric pattern and that target exclusion removes most of scGPT's original DES/PDS advantage. Version 0.2.0 also corrects constant training-mean DES/PDS permutation p-values in separate outputs without overwriting frozen W5 files. The shared latent developmental-time axis was never fitted; H1 and H3 were not tested.",
       "programmingLanguage": {
         "@type": "ComputerLanguage",
         "name": "Python",
@@ -25,14 +25,39 @@
         "value": "10.5281/zenodo.24433661"
       },
       "license": "MIT",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "dateCreated": "2026-11-17",
-      "datePublished": "2026-11-22",
-      "dateModified": "2026-11-22",
-      "author": {
-        "@type": "Person",
-        "name": "ZHAO Mingpeng"
-      },
+      "dateModified": "2026-12-01",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "archive status",
+          "value": "PUBLIC SOURCE RELEASE; Zenodo concept DOI 10.5281/zenodo.24433661 resolves to the latest archived version; version-specific DOI assigned separately by Zenodo"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "restrictions on non-academic use",
+          "value": "none"
+        }
+      ],
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Long NGUYEN-HOANG",
+          "affiliation": "Fetal Medicine Centre, Tam Anh HCMC General Hospital, Ho Chi Minh City, Vietnam"
+        },
+        {
+          "@type": "Person",
+          "name": "Qiao CHEN",
+          "affiliation": "Guangdong Provincial Fertility Hospital (Guangdong Provincial Reproductive Science Institute), NHC Key Laboratory of Male Reproduction and Genetics, Guangzhou 510600, China"
+        },
+        {
+          "@type": "Person",
+          "name": "Mingpeng ZHAO",
+          "email": "zhaomp@link.cuhk.edu.hk",
+          "affiliation": "Guangdong Provincial Fertility Hospital (Guangdong Provincial Reproductive Science Institute), NHC Key Laboratory of Male Reproduction and Genetics, Guangzhou 510600, China"
+        }
+      ],
       "isBasedOn": {
         "@type": "CreativeWork",
         "name": "OSF Secondary Data Preregistration v3, registration 8tzrq",
@@ -46,25 +71,35 @@
         "human preimplantation embryo",
         "preregistered benchmark",
         "zero-shot evaluation",
-        "negative and mixed results",
+        "construct validity",
+        "target-identity shortcut",
         "FAIR reproducibility"
       ],
       "hasPart": [
         "release/figure_source_data/",
         "release/environment/",
         "release/reproduce.ipynb",
-        "release/RELEASE_MANIFEST.json"
+        "release/RELEASE_MANIFEST.json",
+        "w9_construct_validity.py",
+        "results/w9_construct_validity_blocks.csv",
+        "results/w9_construct_validity_summary.json",
+        "results/w9_construct_validity_report.md",
+        "results/w9_construct_validity_self_test.json",
+        "w5_permutation_correction.py",
+        "results/w5_scores_permutation_corrected_v0_2_0.csv",
+        "results/w5_permutation_correction_v0_2_0.json"
       ]
     },
     {
       "@type": "Dataset",
       "@id": "#scores",
-      "name": "Preregistered T2/T3 model scores, orthogonal validation artefacts and figure source data",
-      "description": "Machine-readable source data for the main figure and tables: 80 preregistered model/baseline score rows, cross-atlas stratification, permutation-null audit, W4 official cell-eval DE-metric alignment and the W6 model-free data-noise ceiling computed from a deterministic seed-0 subsample. Framework-internal DES/PDS/MAE are NOT on a log2FC scale and are not numerically interchangeable with Virtual Cell Challenge leaderboard values.",
-      "creator": {
-        "@type": "Person",
-        "name": "ZHAO Mingpeng"
-      },
+      "name": "Frozen preregistered T2/T3 scores, versioned permutation correction and post hoc construct-validity diagnostics",
+      "description": "Machine-readable source data comprising 80 frozen preregistered model/baseline score rows, a separate 80-row v0.2.0 permutation-corrected copy, cross-atlas stratification, permutation-null audit, W4 official cell-eval DE-metric alignment, W6 model-free data-noise ceiling, 88 W8 sensitivity rows, and 100 W9 rows comprising four original methods plus target-self-only across 20 blocks. The correction sets constant training-mean raw DES/PDS permutation p-values to 1 and recomputes the original four-method BH families without changing metric values or H2. W9 adds no p-values and does not change W5 or H2. Framework-internal DES/PDS/MAE are not on a log2FC scale and are not numerically interchangeable with Virtual Cell Challenge leaderboard values.",
+      "creator": [
+        {"@type": "Person", "name": "Long NGUYEN-HOANG"},
+        {"@type": "Person", "name": "Qiao CHEN"},
+        {"@type": "Person", "name": "Mingpeng ZHAO"}
+      ],
       "license": "MIT",
       "identifier": {
         "@type": "PropertyValue",
@@ -72,17 +107,24 @@
         "value": "10.5281/zenodo.24433661"
       },
       "isBasedOn": "https://osf.io/8tzrq/overview",
-      "temporalCoverage": "2026-11-17/2026-11-18",
+      "temporalCoverage": "2026-11-17/2026-12-01",
       "variableMeasured": [
         "MAE", "MAE_z", "DES", "PDS",
-        "p_perm_DES", "p_perm_PDS", "p_adj_DES", "p_adj_PDS",
+        "DES_no_zero_fill", "DES_tie_aware", "DES_target_excluded", "PDS_target_excluded",
+        "forced_inclusion_frequency", "p_perm_DES", "p_perm_PDS", "p_adj_DES", "p_adj_PDS",
         "held_out_atlas", "seed", "overlap_at_N", "de_direction_match", "roc_auc"
       ],
       "distribution": [
         {
           "@type": "DataDownload",
-          "name": "w5_scores.csv",
+          "name": "w5_scores.csv (frozen original)",
           "contentUrl": "results/w5_scores.csv",
+          "encodingFormat": "text/csv"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "w5_scores_permutation_corrected_v0_2_0.csv",
+          "contentUrl": "results/w5_scores_permutation_corrected_v0_2_0.csv",
           "encodingFormat": "text/csv"
         },
         {
@@ -96,13 +138,30 @@
           "name": "data_manifest.csv",
           "contentUrl": "data_manifest.csv",
           "encodingFormat": "text/csv"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "w9_construct_validity_blocks.csv",
+          "contentUrl": "results/w9_construct_validity_blocks.csv",
+          "encodingFormat": "text/csv"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "w9_construct_validity_summary.json",
+          "contentUrl": "results/w9_construct_validity_summary.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "w9_construct_validity_report.md",
+          "contentUrl": "results/w9_construct_validity_report.md",
+          "encodingFormat": "text/markdown"
         }
       ]
     }
   ],
   "pendingFields": [
-    "Confirm the author name spelling/order; it is currently taken from the public OSF contributor record.",
-    "Manuscript slot [[R9]] stays a placeholder until the author declarations (CRediT, funding, generative-AI disclosure, COI choice) are supplied; the Zenodo concept DOI 10.5281/zenodo.24433661 is now available."
+    "Author CRediT/final-manuscript approval and submission-system ORCID checks remain author actions."
   ],
   "conformance": "schema.org SoftwareSourceCode / Dataset, as recommended for Frontiers Technology and Code articles"
 }

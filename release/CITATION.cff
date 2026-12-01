@@ -1,23 +1,32 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite both this release and the OSF preregistration that fixes the analysis plan."
-title: "embryo-vc-bench: a preregistered, zero-wet-lab virtual-cell benchmark for early human embryo atlases"
+message: "If you use this software, cite the appropriate versioned release and the OSF preregistration that fixes the analysis plan."
+title: "embryo-vc-bench: an auditable zero-shot gene-token ablation benchmark for early human embryo atlases"
 abstract: >-
-  A dependency-light evaluation harness testing whether zero-shot single-cell
-  foundation models outperform naive baselines on surrogate in-silico
-  perturbations built from public human preimplantation embryo atlases and on
-  published out-of-domain CRISPRi differential-expression tables. The primary
-  finding is a direction-magnitude dissociation: scale-free directional
-  criteria improve while magnitude error is indistinguishable from the
-  no-change baseline. The shared latent developmental time axis was never
-  fitted; hypotheses H1 and H3 are reported as demoted or unexecutable.
+  An evaluation harness for model-specific zero-shot gene-token ablation
+  responses on surrogate tasks built from public early human embryo atlases and
+  on a same-dataset transductive CRISPRi differential-expression evaluation.
+  Frozen preregistered scores are preserved. Post hoc construct-validity
+  diagnostics show that a target-self-only rule reproduces the aggregate
+  four-metric pattern and that target exclusion removes most of scGPT's original
+  DES/PDS advantage. Version 0.2.0 also corrects constant training-mean DES/PDS
+  permutation p-values in separate outputs without overwriting frozen W5 files.
+  The shared latent developmental-time axis was never fitted; H1 and H3 were
+  not tested.
 authors:
-  - family-names: "Zhao"
+  - family-names: "NGUYEN-HOANG"
+    given-names: "Long"
+    affiliation: "Fetal Medicine Centre, Tam Anh HCMC General Hospital, Ho Chi Minh City, Vietnam"
+  - family-names: "CHEN"
+    given-names: "Qiao"
+    affiliation: "Guangdong Provincial Fertility Hospital (Guangdong Provincial Reproductive Science Institute), NHC Key Laboratory of Male Reproduction and Genetics, Guangzhou 510600, China"
+  - family-names: "ZHAO"
     given-names: "Mingpeng"
-    # Name taken from the public OSF contributor record of registration 8tzrq.
-    # CONFIRM spelling, order and any additional co-authors before submission.
-version: "0.1.1"
-date-released: "2026-11-22"
-doi: "10.5281/zenodo.24433661"
+    affiliation: "Guangdong Provincial Fertility Hospital (Guangdong Provincial Reproductive Science Institute), NHC Key Laboratory of Male Reproduction and Genetics, Guangzhou 510600, China"
+    email: "zhaomp@link.cuhk.edu.hk"
+# Public v0.2.0 source-release metadata. The concept DOI always resolves to
+# the latest Zenodo version; the version-specific DOI is assigned by Zenodo.
+version: "0.2.0"
+doi: "10.5281/zenodo.24433661"  # Concept DOI, not a new v0.2.0 version DOI.
 url: "https://github.com/cat630/embryo-vc-bench"
 license: "MIT"
 repository-code: "https://github.com/cat630/embryo-vc-bench"
@@ -27,6 +36,8 @@ keywords:
   - "human preimplantation embryo"
   - "preregistered benchmark"
   - "zero-shot evaluation"
+  - "construct validity"
+  - "target-identity shortcut"
   - "FAIR reproducibility"
 references:
   - type: generic
@@ -37,8 +48,3 @@ references:
       Registered 2026-11-17 10:15:47 UTC. Two timestamped approved updates
       (2026-11-17 14:23:25 UTC and 2026-11-18 05:18:50 UTC) froze the model
       set and disclosed implementation deviations before the first model score.
-# PUBLICATION-GATE NOTE (not part of CFF): repository URL and SPDX licence
-# were filled on 20 November 2026 (author chose MIT). The Zenodo concept DOI
-# 10.5281/zenodo.24433661 and release date 2026-11-22 were filled on 22 November 2026
-# after GitHub Release v0.1.0 was archived (version DOI 10.5281/zenodo.24433662).
-# No identifier was invented. Cite the concept DOI, not a single version.

@@ -1,124 +1,113 @@
-# embryo-vc-bench — W7 reproducible release (draft, 18 November 2026)
+# embryo-vc-bench — v0.2.0
 
-This directory contains the **locally completable** part of W7: environment
-locks, machine-readable figure/table source data, schema.org metadata, a
-read-only replay notebook/script, a FAIR self-check and a SHA256 manifest.
+Release date: **1 December 2026**.
 
-> **This is not yet a published release.** The public repository is
-> `https://github.com/cat630/embryo-vc-bench` and the code is licensed **MIT** (restrictions on non-academic
-> use: **none**). The Zenodo release DOI and the release date remain
-> explicit `[[PENDING_*]]` placeholders; no identifier has been invented.
-> Manuscript slot `[[R9]]` stays unfilled until the DOI and the author
-> declarations exist.
+This package preserves the frozen preregistered W5 analysis and adds the W8/W9
+post hoc construct-validity diagnostics, revised scientific metadata and a
+separately versioned correction for constant training-mean permutation p-values.
+
+> **Archive status:** public source release `v0.2.0`. The Zenodo concept DOI is
+> `10.5281/zenodo.24433661` and resolves to the latest archived version;
+> version-specific DOIs are assigned and listed by Zenodo. The public repository
+> is https://github.com/cat630/embryo-vc-bench. The code licence is MIT;
+> restrictions on non-academic use are **none**.
+
+## What is new in v0.2.0
+
+1. **W9 construct-validity diagnostics:** `w9_construct_validity.py`, 100
+   method-by-block rows, a machine-readable summary, report and 14 synthetic
+   self-tests. W9 is post hoc, exploratory and descriptive; it adds no p-values,
+   BH adjustment or bootstrap and does not change W5/W8 or H2.
+2. **Versioned W5 numerical correction:** constant-row training-mean predictions
+   are invariant under true-row permutation for the implemented DES and PDS.
+   Their theoretical raw permutation p-value is 1. The correction is implemented
+   in both the core and accelerated scoring functions.
+3. **Frozen evidence retained:** `results/w5_scores.csv` and
+   `results/w5_score_summary.json` remain byte-identical to v0.1.1. A complete
+   corrected 80-row copy and a row-level audit are written separately as:
+   - `results/w5_scores_permutation_corrected_v0_2_0.csv`
+   - `results/w5_permutation_correction_v0_2_0.json`
+4. **Current author metadata:** Long NGUYEN-HOANG, Qiao CHEN and Mingpeng ZHAO
+   are listed in CFF, JSON-LD and Zenodo release metadata. Author approval and
+   submission-system ORCID checks remain outside this technical release.
+5. **Narrowed interpretation:** T2 uses surrogate truth; T3 is a same-dataset
+   transductive evaluation. The current evidence supports a target-identity and
+   metric-implementation caution, not a claim of model-derived directional
+   response information.
+
+## Scope of the permutation correction
+
+Across the 20 training-mean rows, 18 `p_perm_DES` and 20 `p_perm_PDS` values are
+set to 1. BH is recomputed within each original four-method evaluation block;
+this changes no `p_adj_DES` value and one `p_adj_PDS` value. Every
+MAE/MAE_z/DES/PDS value, every other method's raw permutation p-value and the H2
+adjudication remain unchanged. The corrected CSV SHA256 is recorded in its audit
+JSON and in the release manifest.
 
 ## Layout
 
-```
+```text
 release/
-├── README.md                     this file
-├── environment/
-│   ├── requirements-main.lock.txt    pip freeze, .venv (110 pinned distributions)
-│   ├── requirements-models.lock.txt  pip freeze, .venv-models (102 pinned distributions)
-│   ├── environment.yml               optional Conda skeleton (pip section = main lock)
-│   ├── Dockerfile                    optional Linux path, NOT CI-tested
-│   └── platform.json                 hardware / OS / Python actually used
-├── figure_source_data/
-│   ├── fig4_t2_t3_means.csv          8 task x method rows = manuscript 3.3 table
-│   ├── fig4_fold_level_scores.csv    all 80 preregistered rows
-│   ├── fig4_paired_contrasts.csv     model-minus-baseline deltas + bootstrap 95% CI
-│   ├── fig_t2_by_heldout_atlas.csv   cross-platform stratification
-│   ├── table1_datasets.csv           42 provenance rows (licence status included)
-│   ├── table3_validation_layers.csv  three-layer validation table
-│   ├── ceiling_de_metrics.csv        W6 official DE-type ceiling (subsample depth)
-│   └── SOURCE_INDEX.md               provenance, seed, protocol and SHA256 per file
-├── metadata.jsonld               schema.org SoftwareSourceCode + Dataset
-├── CITATION.cff                  CFF 1.2.0
-├── LICENSE.md                    MIT licence; upstream terms and non-academic-use statement
-├── FAIR_selfcheck.md             FAIR + journal-specific self-assessment
-├── reproduce.ipynb               read-only replay of main tables/figure
-├── reproduce.py                  same replay, plain Python (no notebook deps)
-└── RELEASE_MANIFEST.json         SHA256 of every file in this directory
+├── README.md                       this file
+├── environment/                    two pinned Python environments + platform record
+├── figure_source_data/             frozen table/figure source data + provenance
+├── metadata.jsonld                 schema.org SoftwareSourceCode + Dataset
+├── CITATION.cff                    CFF 1.2.0 citation metadata
+├── LICENSE.md                      MIT and upstream-licence boundaries
+├── FAIR_selfcheck.md               current FAIR and journal checklist
+├── reproduce.py / reproduce.ipynb  read-only replay of frozen source tables
+└── RELEASE_MANIFEST.json           SHA256 of release-directory files
+
+results/
+├── w5_scores.csv                           frozen original W5 output; do not edit
+├── w5_score_summary.json                   frozen original summary; do not edit
+├── w5_scores_permutation_corrected_v0_2_0.csv  separate corrected 80-row copy
+├── w5_permutation_correction_v0_2_0.json       correction provenance and audit
+├── w8_negative_controls.*                  88-row post hoc sensitivity package
+└── w9_construct_validity_*                 100-row W9 package and self-test record
 ```
 
-## Reproduce the main figure and tables (no model, no GPU, no rescoring)
+## Verify the release without models or large source data
+
+From the repository root:
 
 ```bash
-# From the repository root, using the main environment:
-./.venv/Scripts/python.exe release/reproduce.py
+python test_embryo_vc_bench.py
+python w5_permutation_correction.py --check
+python release/reproduce.py
 ```
 
-The replay reads only the released, hash-verified artefacts in `results/`.
-It recomputes the 8-row mean table, the paired model-vs-baseline contrasts
-with 2000-resample bootstrap CIs and the cross-atlas stratification, verifies
-every SHA256 in `RELEASE_MANIFEST.json`, and (if matplotlib is available)
-writes `figure_source_data/fig4_des_by_method.png`. It **never** loads scGPT or
-Geneformer, never recomputes a preregistered score, and never re-runs a W6
-generator.
-
-Full from-scratch re-scoring (hours, CPU, pinned weights) is documented in
-`../README.md` §3.9. It is not needed to reproduce the released figures.
-
-## Reconstruct the two environments
+Run the synthetic W5 and W9 self-tests without overwriting their historical
+output files:
 
 ```bash
-python -m venv .venv          && .venv/Scripts/pip install -r release/environment/requirements-main.lock.txt
-python -m venv .venv-models   && .venv-models/Scripts/pip install -r release/environment/requirements-models.lock.txt
+python -c "import w5_score as w; r=w.run_self_test(); assert r['all_pass']; print(r['checks'])"
+python -c "import w9_construct_validity as w; r=w.run_self_test(); assert r['all_pass']; print(r['checks'])"
 ```
 
-The split is mandatory: installing the model dependencies into `.venv`
-downgrades scvi-tools. `scgpt==0.2.4` is available only on the official PyPI
-index and must be installed with `--no-deps` into `.venv-models`. See
-`environment/Dockerfile` for the Linux caveats.
+The complete W9 score mode reconstructs model predictions and therefore needs
+the pinned data/model environments. It is not part of the dependency-light
+release replay. Full scoring instructions remain in the root `README.md`.
 
-## Refresh the manifest after editing anything here
+## Integrity and interpretation rules
 
-```bash
-python w7_release.py --refresh
-```
+- H1/H3 were not executed because the developmental-time axis was never fitted;
+  no values may be imputed.
+- Seeds are technical/cell-subsampling repeats, not independent biological
+  replicates.
+- W8/W9 do not retroactively change preregistered scores, p-values, H2 or the
+  registered falsification rule.
+- Framework-internal DES/PDS/MAE are not on a log2FC scale and are not
+  numerically interchangeable with Virtual Cell Challenge leaderboard values.
+- The W6 ceiling is a deterministic subsample-depth descriptive estimate, not a
+  strict full-data bound or a hypothesis test.
+- Public-distribution/reuse evidence for third-party data is not represented as
+  institutional legal clearance; upstream terms remain separate from the MIT
+  licence for original project code.
 
-Filling the GitHub URL, Zenodo DOI, release date or licence changes file
-content and therefore **all** SHA256 values. `--refresh` recomputes
-`RELEASE_MANIFEST.json` and `results/w7_release_summary.json`. If the
-manuscript has already cited the manifest hash, re-sync that citation. The
-`results/w7_release_summary.json` hardware/runtime record is intentionally
-independent of the pending identifiers, so the `[[R7]]` citation stays stable.
+## Public archive and citation
 
-## Blocking items — status updated 22 November 2026
-
-1. **[DONE] Code licence** — the author chose **MIT**; `LICENSE.md` now holds
-   the full MIT text. Restrictions on non-academic use are stated explicitly
-   as **`"none"`**.
-2. **[DONE] Public repository** — `https://github.com/cat630/embryo-vc-bench` (public, `main`), 95
-   files pushed; the repository placeholder has been replaced in
-   `metadata.jsonld` / `CITATION.cff`.
-3. **[DONE] Zenodo release DOI** — GitHub Release `v0.1.0` was archived by
-   Zenodo on 2026-11-22: concept DOI `10.5281/zenodo.24433661` (cite this) and version DOI
-   `10.5281/zenodo.24433662`. `date-released` / `doi` are filled in `CITATION.cff` and both
-   identifiers are in `metadata.jsonld`; `python w7_release.py --refresh`
-   regenerated `RELEASE_MANIFEST.json`. The `[[PENDING_*]]` strings that remain
-   inside `results/w7_release_summary.json` are a frozen 18 November evidence
-   snapshot and are deliberately left untouched to keep the `[[R7]]` hash valid.
-4. **Manuscript `[[R9]]`** — repository URL, DOI, licence, OS, reproduction
-   commands (the DOI `10.5281/zenodo.24433661` is now available), plus CRediT, Funding,
-   generative-AI disclosure and the COI two-way choice (editorial recusal vs
-   standard declaration). These author-only declarations remain outstanding.
-5. **Manuscript `[[R1]]`** — institutional confirmation of the 21
-   `VERIFIED_POLICY` rows in `data_manifest.csv` before Table 1 is filled.
-6. **Reference DOIs** — Crossref / Europe PMC verification of every cited
-   entry before submission.
-7. **Remove internal markers** — DECISION RECORD, H2 ADJUDICATION RECORD,
-   appendices A/B and the Chinese COI note; change `w5_score_summary.json`
-   status from `draft, not yet released` only after the author signs off.
-
-## Integrity rules carried over from W5/W6
-
-- `[[R2]]`, `[[R3]]`, `[[R5]]` are **permanent placeholders** (τ never fitted).
-  Never fill them with imputed values.
-- No post-scoring test was added, no preregistered criterion was changed, and
-  no third OSF update was required. The only registration updates are the two
-  approved timestamped ones (2026-11-17 14:23:25 UTC and 2026-11-18 05:18:50 UTC).
-- Framework-internal DES/PDS/MAE are **not** on a log2FC scale and must not be
-  compared numerically with Virtual Cell Challenge leaderboard values.
-- The W6 ceiling is a **subsample-depth** bound (11,961 cells, seed 0), not a
-  full-data bound. It is descriptive, model-free and used for no hypothesis
-  decision.
+The GitHub tag is `v0.2.0`. The Zenodo concept DOI `10.5281/zenodo.24433661`
+resolves to the latest archived version; use the version-specific DOI displayed
+by Zenodo when citing this exact release. Author CRediT, ORCID verification and
+journal submission remain separate author actions.

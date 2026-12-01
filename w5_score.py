@@ -49,7 +49,7 @@ Nothing in this file fills a ``[[R#]]`` slot. W4 numbers, W5 engineering
 verification and the preflight calibration are NOT model performance and must
 never be written into Results. All outputs carry an explicit status label.
 
-Author: (to be filled)   Python: 3.13
+Authors: Long NGUYEN-HOANG, Qiao CHEN, Mingpeng ZHAO   Python: 3.13
 """
 
 from __future__ import annotations
@@ -67,7 +67,7 @@ from embryo_vc_bench import (
     PRESET, DeltaSet, bh_adjust, bootstrap_ci, check_fold_leakage,
     des_score, leave_one_atlas_out, mae, make_surrogate_effects,
     no_change_baseline, pds_score, permutation_pvalue, train_mean_baseline,
-    _topk_genes, _row_cosine,
+    _constant_row_prediction, _topk_genes, _row_cosine,
 )
 from w5_gene_space import build_gene_space, load_all, DATA, RESULTS
 
@@ -157,6 +157,11 @@ def fast_permutation_pvalues(pred: np.ndarray, true: np.ndarray,
     precompute them once and only reorder indices for each of the B draws.
     The RNG and the (B+1) correction are identical to the core function, so the
     returned p-values are bit-for-bit the same (asserted in self-test).
+
+    v0.2.0 correction: for an exactly constant-row prediction, both DES and PDS
+    are mathematically invariant under true-row permutation. Return p=1 directly
+    rather than allowing floating-point summation order to create non-unit
+    p-values. This changes no MAE/MAE_z/DES/PDS value.
     """
     p = np.asarray(pred, dtype=np.float64)
     t = np.asarray(true, dtype=np.float64)
@@ -165,6 +170,8 @@ def fast_permutation_pvalues(pred: np.ndarray, true: np.ndarray,
     n, g = t.shape
     if n < 2:
         return {"p_perm_DES": float("nan"), "p_perm_PDS": float("nan")}
+    if _constant_row_prediction(p):
+        return {"p_perm_DES": 1.0, "p_perm_PDS": 1.0}
     k = min(TOPK, g)
 
     # DES ingredients (mirror des_score exactly)
@@ -368,7 +375,7 @@ def verify_surrogate_equivalence(rng) -> dict:
 
 
 def verify_permutation_equivalence(rng) -> dict:
-    """The fast nulls must reproduce the core's p-values exactly, including RNG."""
+    """Match corrected core p-values, including the constant-row special case."""
     n, g, B = 9, 40, 40
     true = rng.normal(0, 1, size=(n, g))
     pred = true * 0.4 + rng.normal(0, 1, size=(n, g))
@@ -386,10 +393,29 @@ def verify_permutation_equivalence(rng) -> dict:
             "core_DES": core_des, "fast_DES": fast["p_perm_DES"],
             "core_PDS": core_pds, "fast_PDS": fast["p_perm_PDS"],
         })
-    return {"all_pass": bool(all(
+    constant = np.tile(np.linspace(-1.0, 1.0, g), (n, 1))
+    constant_cases = []
+    for seed in (0, 3, 7):
+        core_des = permutation_pvalue(des_score, constant, true, B=B, seed=seed,
+                                      higher_is_better=True)
+        core_pds = permutation_pvalue(pds_score, constant, true, B=B, seed=seed,
+                                      higher_is_better=True)
+        fast = fast_permutation_pvalues(constant, true, B=B, seed=seed)
+        constant_cases.append({
+            "seed": seed, "core_DES": core_des, "fast_DES": fast["p_perm_DES"],
+            "core_PDS": core_pds, "fast_PDS": fast["p_perm_PDS"],
+        })
+    ordinary_pass = all(
         c["core_DES"] == c["fast_DES"] and c["core_PDS"] == c["fast_PDS"]
-        for c in cases)), "cases": cases,
-        "note": "PDS must use higher_is_better=True to match evaluate_one_fold"}
+        for c in cases)
+    constant_pass = all(
+        c["core_DES"] == c["fast_DES"] == 1.0
+        and c["core_PDS"] == c["fast_PDS"] == 1.0
+        for c in constant_cases)
+    return {"all_pass": bool(ordinary_pass and constant_pass),
+            "cases": cases, "constant_row_cases": constant_cases,
+            "constant_row_all_unit": bool(constant_pass),
+            "note": "PDS uses higher_is_better=True; constant-row DES/PDS p=1 is the v0.2.0 correction"}
 
 
 def run_self_test() -> dict:
@@ -418,6 +444,9 @@ def run_self_test() -> dict:
         "n_distinct_test_atlases": len({f.test_atlas for f in folds}),
         "mandatory_baselines_present": {"no_change", "train_mean"}.issubset(preds),
         "no_change_DES_is_zero": bool(rows[0]["DES"] == 0.0),
+        "constant_train_mean_permutation_pvalues_are_one": bool(
+            rows[1]["method"] == "train_mean"
+            and rows[1]["p_perm_DES"] == rows[1]["p_perm_PDS"] == 1.0),
         "bh_values_in_unit_interval": bool(all(
             0.0 <= r[k] <= 1.0 for r in rows for k in ("p_adj_DES", "p_adj_PDS"))),
         "bootstrap_ci_ordered": bool(np.isfinite(ci).all() and ci[0] <= ci[1]),

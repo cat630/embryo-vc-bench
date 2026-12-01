@@ -35,7 +35,7 @@ def mean_table():
 
 
 def main():
-    print("== manuscript 3.3 mean table (replayed from w5_scores.csv) ==")
+    print("== frozen preregistered metric-mean table (replayed from w5_scores.csv) ==")
     tbl = mean_table()
     print(f"{'task':<14}{'method':<12}{'MAE':>9}{'MAE_z':>9}{'DES':>9}{'PDS':>9}")
     for r in tbl:
@@ -93,7 +93,7 @@ def main():
         ax.set_xticklabels([f"{r['task'].split('_')[0]}\n{r['method']}" for r in sub],
                            fontsize=7, rotation=0)
         ax.set_ylabel("DES (framework-internal)")
-        ax.set_title("Fig 4 source data: directional criterion by task and method")
+        ax.set_title("Fig 4 source data: original DES by task and method (frozen implementation)")
         fig.tight_layout()
         out = FIG / "fig4_des_by_method.png"
         fig.savefig(out, dpi=150)

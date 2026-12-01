@@ -50,7 +50,9 @@ RESULTS = ROOT / "results"
 MAIN_PY = ROOT / ".venv" / "Scripts" / "python.exe"
 MODELS_PY = ROOT / ".venv-models" / "Scripts" / "python.exe"
 
-RECORD_DATE = "2026-11-18"
+RECORD_DATE = "2026-11-18"  # Historical W7 evidence record; do not rewrite.
+MANIFEST_DATE = "2026-12-01"  # v0.2.0 public-release manifest.
+RELEASE_VERSION = "0.2.0"
 SEEDS = [0, 1, 2, 3, 4]
 BOOTSTRAP_B = 2000
 
@@ -200,7 +202,7 @@ def build_figure_source() -> dict:
         "source_file": "results/w5_scores.csv",
         "seeds": "0-4 (T3) / 15 fold instances x 5 seeds (T2)",
         "protocol": "w5-adapter-protocol-2; fixed 17,555-gene axis; B=1000 permutation; BH across 4 methods per block",
-        "note": "Exactly the 8 task x method rows reported in manuscript 3.3. Values are framework-internal and NOT on a log2FC scale.",
+        "note": "Exactly the 8 task x method rows in frozen preregistered Table 2. Values are framework-internal and NOT on a log2FC scale.",
     }
 
     # (b) all 80 fold-level rows (verbatim snapshot)
@@ -266,7 +268,7 @@ def build_figure_source() -> dict:
         "source_script": "w6_orthogonal.py --mode atlas",
         "source_file": "results/w6_t2_by_heldout_atlas.csv",
         "seeds": "0-4", "protocol": "verbatim W6 output; descriptive re-stratification of already released scores",
-        "note": "Three held-out atlases with three distinct gene-identifier systems. Supports 'externally replicable across independent atlases' only.",
+        "note": "Three held-out atlases with distinct gene-identifier systems. Supports cross-atlas descriptive stratification of a surrogate task, not external experimental validation.",
     }
 
     # (e) Table 1 dataset-level provenance (licence status is explicit)
@@ -285,25 +287,25 @@ def build_figure_source() -> dict:
         "source_file": "data_manifest.csv",
         "seeds": "not applicable", "protocol": "verbatim licence/provenance columns",
         "licence_status_counts": dict(lic),
-        "note": "13 UNVERIFIED rows are BLOCKED_LICENCE and excluded. The 21 VERIFIED_POLICY rows require institutional confirmation before manuscript [[R1]] / Table 1 can be filled; this file does NOT assert that clearance.",
+        "note": "13 UNVERIFIED rows are BLOCKED_LICENCE and excluded. The 21 VERIFIED_POLICY rows document public-distribution/reuse policy evidence, not institutional licence clearance; manuscript Table 1 uses this conservative wording.",
     }
 
-    # (f) Table 3 three-layer validation table, machine readable
+    # (f) Descriptive evidence-layer table, machine readable
     layers = [
-        {"layer": "L1_internal", "evidence_type": "permutation null, bootstrap CI, mandatory naive baselines",
-         "evidence_available": "B=1000 row permutations; BH across 4 methods per block; 2000-resample bootstrap CIs; no_change DES=0/PDS=0.5 zero anchor on 20 instances",
-         "permitted_wording": "internally stable",
-         "prohibited_wording": "experimentally validated",
+        {"layer": "L1_internal", "evidence_type": "permutation null, technical bootstrap intervals, mandatory naive baselines",
+         "evidence_available": "B=1000 row permutations; BH across 4 methods per block; 2000-resample bootstrap intervals; no_change DES=0/PDS=0.5 structural reference on 20 instances",
+         "permitted_wording": "framework-internal descriptive stability",
+         "prohibited_wording": "experimentally validated or independent biological replication",
          "source_file": "results/w6_null_audit.json"},
-        {"layer": "L2_cross_atlas", "evidence_type": "leave-one-atlas-out re-stratification across three licence-verified independent embryo atlases",
-         "evidence_available": "scGPT directional advantage present on all three held-out atlases; raw MAE unimproved on all three",
-         "permitted_wording": "externally replicable across independent atlases",
-         "prohibited_wording": "validated in human embryos",
+        {"layer": "L2_cross_atlas", "evidence_type": "leave-one-atlas-out re-stratification across three independent embryo atlases with documented public-distribution/reuse evidence",
+         "evidence_available": "Original scGPT DES/PDS remained above no-change anchors on all three held-out atlases; post hoc target-excluded diagnostics localised most of the original advantage to the target coordinate",
+         "permitted_wording": "cross-atlas descriptive stratification of a surrogate task",
+         "prohibited_wording": "external validation of experimental perturbation prediction in human embryos",
          "source_file": "results/w6_atlas_replication.json"},
-        {"layer": "L3_orthogonal", "evidence_type": "published out-of-domain CRISPRi differential-expression table plus a model-free data-noise ceiling",
+        {"layer": "L3_descriptive_context", "evidence_type": "same-dataset transductive CRISPRi differential-expression evaluation plus a model-free official-metric ceiling",
          "evidence_available": "44 VCC validation target genes; official cell-eval DE-type ceiling from a deterministic seed-0 11,961-cell subsample",
-         "permitted_wording": "orthogonal support from published perturbation experiments",
-         "prohibited_wording": "causal proof / virtual embryo / clinically actionable",
+         "permitted_wording": "experimental DE summaries in H1 hESC under a same-dataset transductive design and subset-derived official-metric estimates",
+         "prohibited_wording": "independent external validation / causal proof / virtual embryo / clinically actionable",
          "source_file": "results/w6_ceiling.json"},
     ]
     lcols = ["layer", "evidence_type", "evidence_available",
@@ -312,10 +314,10 @@ def build_figure_source() -> dict:
                      csv_text(layers, lcols))
     meta["table3_validation_layers.csv"] = {
         "rows": len(layers),
-        "source_script": "w6_orthogonal.py",
-        "source_file": "results/w6_validation_table3.md",
-        "seeds": "0-4 / ceiling seed 0", "protocol": "structured form of the W6 Table 3",
-        "note": "Wording audit PASS with 0 unresolved assertions; see results/w6_wording_audit.json.",
+        "source_script": "w7_release.py local post-v0.1.1 documentation revision",
+        "source_file": "results/w6_validation_table3.md (historical input; wording narrowed here)",
+        "seeds": "0-4 / ceiling seed 0", "protocol": "descriptive evidence layers with W9 construct-validity limits",
+        "note": "The historical W6 wording-audit PASS does not apply to the revised manuscript or this narrowed table.",
     }
 
     # (g) official DE-type ceiling (verbatim aggregate)
@@ -353,12 +355,12 @@ def build_figure_source() -> dict:
         "",
         "## Integrity",
         "",
-        "- `results/w6_orthogonal_summary.json` and `results/w6_wording_audit.json`",
-        "  carry `generated_at` fields and are cited by SHA256 in manuscript 3.5.",
-        "  Do NOT re-run `w6_orthogonal.py --mode all` after submission drafting.",
-        "- `w5_scores.csv` SHA256 is cited in manuscript 3.3 and must stay stable.",
-        "- Re-run `python w7_release.py --refresh` after changing any file in",
-        "  `release/`, then re-sync any manuscript hash citation that points here.",
+        "- Historical W6 wording-audit hashes apply only to their original snapshots,",
+        "  not to the revised manuscript or this narrowed evidence-layer table.",
+        "- Frozen `w5_scores.csv` and `w5_score_summary.json` must remain byte-stable.",
+        "- After changing files in `release/`, refresh the manifest with",
+        "  `python -c \"import w7_release as w; w.build_manifest({}, {})\"` from repository root.",
+        "- The next public version requires a consolidated builder and provenance review.",
         "",
     ]
     write_if_changed(FIG / "SOURCE_INDEX.md", "\n".join(lines))
@@ -405,7 +407,7 @@ def mean_table():
 
 
 def main():
-    print("== manuscript 3.3 mean table (replayed from w5_scores.csv) ==")
+    print("== frozen preregistered metric-mean table (replayed from w5_scores.csv) ==")
     tbl = mean_table()
     print(f"{'task':<14}{'method':<12}{'MAE':>9}{'MAE_z':>9}{'DES':>9}{'PDS':>9}")
     for r in tbl:
@@ -463,7 +465,7 @@ def main():
         ax.set_xticklabels([f"{r['task'].split('_')[0]}\\n{r['method']}" for r in sub],
                            fontsize=7, rotation=0)
         ax.set_ylabel("DES (framework-internal)")
-        ax.set_title("Fig 4 source data: directional criterion by task and method")
+        ax.set_title("Fig 4 source data: original DES by task and method (frozen implementation)")
         fig.tight_layout()
         out = FIG / "fig4_des_by_method.png"
         fig.savefig(out, dpi=150)
@@ -490,8 +492,8 @@ def build_replay() -> None:
             "This notebook reproduces the figure/table source data from the",
             "**already released, hash-verified artefacts**. It does NOT load",
             "scGPT or Geneformer, does NOT recompute any preregistered score,",
-            "and does NOT re-run any W6 generator (those hashes are cited in",
-            "manuscript 3.5). Full from-scratch scoring is in ../README.md 3.9.",
+            "and does NOT re-run any W6 generator. Historical W6 hashes apply",
+            "only to their original snapshots. Full from-scratch scoring is in ../README.md 3.9.",
             "",
             "Run with the main environment: `./.venv/Scripts/python.exe`",
             "or `jupyter nbconvert --execute release/reproduce.ipynb`.",
@@ -514,7 +516,7 @@ def build_replay() -> None:
             "        return list(csv.DictReader(f))",
         ],
         [
-            "# 1) Manuscript 3.3 mean table, recomputed from the 80 released rows",
+            "# 1) Frozen preregistered metric-mean table, recomputed from the 80 released rows",
             "scores = rows(RESULTS / 'w5_scores.csv')",
             "g = defaultdict(list)",
             "for r in scores: g[(r['task'], r['method'])].append(r)",
@@ -617,13 +619,14 @@ def build_manifest(plat: dict, figmeta: dict) -> dict:
             continue
         files[rel] = {"sha256": sha(p), "size_bytes": p.stat().st_size}
     man = {
-        "schema_version": "w7-release-manifest-v1",
-        "record_date": RECORD_DATE,
-        "note": "This file does not contain its own hash (self-reference loop). Generated PNGs are excluded.",
+        "schema_version": "release-manifest-v2",
+        "release_version": RELEASE_VERSION,
+        "record_date": MANIFEST_DATE,
+        "note": "v0.2.0 public source release. This file excludes its own hash (self-reference loop) and the generated PNG. Historical W7 evidence remains dated 2026-11-18.",
         "n_files": len(files),
         "files": files,
-        "pending_identifiers": [],
-        "refresh_command": "python w7_release.py --refresh",
+        "pending_identifiers": ["v0.2.0 version DOI (not assigned)"],
+        "refresh_command": "python -c \"import w7_release as w; w.build_manifest({}, {})\"",
     }
     write_if_changed(RELEASE / "RELEASE_MANIFEST.json",
                      json.dumps(man, ensure_ascii=False, indent=2) + "\n")

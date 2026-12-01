@@ -15,7 +15,7 @@ no GPU and no deep-learning stack:
   * three evaluation metrics (MAE, DES, PDS) as explicit operational definitions
   * permutation nulls, bootstrap confidence intervals, BH correction
   * the evaluation protocol (T1 leave-one-atlas-out, T2 surrogate perturbation,
-    T3 out-of-domain generalisation) and its leakage checks
+    T3 same-dataset transductive evaluation) and its leakage checks
 
 It deliberately does NOT implement scVI/scANVI harmonisation or foundation-model
 adapters. Those are declared as `typing.Protocol` interfaces with optional
@@ -33,7 +33,7 @@ values.
 No experimental results are contained in this file. All numbers produced by
 running it on synthetic data are self-test artefacts, not biological findings.
 
-Author: (to be filled)   License: MIT (to be confirmed before release)
+Authors: Long NGUYEN-HOANG, Qiao CHEN, Mingpeng ZHAO   License: MIT
 Python: 3.13 (tested)    Requires: numpy, pandas, scipy, scikit-learn
 """
 
@@ -316,6 +316,17 @@ def score_all(pred_delta: np.ndarray, true_delta: np.ndarray) -> dict[str, float
 # Uncertainty: permutation nulls, bootstrap CIs, multiplicity
 # ---------------------------------------------------------------------------
 
+def _constant_row_prediction(pred_delta: np.ndarray) -> bool:
+    """Return True only when every prediction row is exactly identical.
+
+    This structural check is used by the v0.2.0 DES/PDS permutation correction.
+    No approximate tolerance is applied: the released training-mean predictions
+    are constructed by tiling one vector, so their rows are exactly equal.
+    """
+    p = np.asarray(pred_delta, dtype=np.float64)
+    return bool(p.ndim == 2 and p.shape[0] > 0 and np.all(p == p[0:1, :]))
+
+
 def permutation_pvalue(
     metric_fn: Callable[[np.ndarray, np.ndarray], float],
     pred_delta: np.ndarray,
@@ -327,9 +338,17 @@ def permutation_pvalue(
     """Permute perturbation labels of the true matrix to build a null distribution.
 
     Returns the (B+1)-corrected p-value, always in (0, 1].
+
+    v0.2.0 correction: DES and PDS are invariant under true-row permutation when
+    every prediction row is exactly identical (including training-mean). Their
+    theoretical p-value is 1, returned directly to avoid spurious non-unit values
+    from floating-point summation order. Other metrics retain the original loop.
     """
     t = np.asarray(true_delta, dtype=np.float64)
     p = np.asarray(pred_delta, dtype=np.float64)
+    if (metric_fn in (des_score, pds_score) and p.shape == t.shape
+            and _constant_row_prediction(p)):
+        return 1.0
     rng = np.random.default_rng(seed)
     observed = metric_fn(p, t)
     if not np.isfinite(observed):

@@ -1,0 +1,68 @@
+{
+  "status": "SYNTHETIC SELF-TEST ONLY - NO REAL DATA, NO MODEL, NO RESULT",
+  "generated_at_utc": "2026-11-24T04:20:48Z",
+  "all_pass": true,
+  "checks": {
+    "no_zero_fill_removes_zero_padding": true,
+    "all_zero_no_zero_fill_is_zero": true,
+    "decomposition_uses_prediction_side_zero_only": true,
+    "tie_aware_expected_overlap": true,
+    "all_zero_tie_aware_preserves_empty_set": true,
+    "self_only_original_and_no_zero_DES": true,
+    "self_only_tie_aware_accounts_for_zero_ties": true,
+    "self_only_target_excluded_DES_zero": true,
+    "self_only_target_excluded_PDS_primary_NA": true,
+    "des_decomposition_exhaustive": true,
+    "target_excluded_PDS_NA_and_tied_convention": true,
+    "zero_vector_diagonal_cosine_is_zero": true,
+    "forced_inclusion_pair_frequency": true,
+    "summary_paired_and_report_structure": true
+  },
+  "details": {
+    "no_zero_fill": {
+      "original_DES": 0.3333333333333333,
+      "no_zero_fill_DES": 0.0
+    },
+    "prediction_side_zero_decomposition": {
+      "target_hit_n": 0,
+      "zero_padding_overlap_n": 1,
+      "other_nonzero_overlap_n": 2,
+      "total_overlap_n": 3
+    },
+    "tie_aware": {
+      "expected": 0.5,
+      "observed": 0.5
+    },
+    "self_only": {
+      "MAE": 1.6,
+      "MAE_z": 0.5159831949583193,
+      "DES": 1.0,
+      "PDS": 1.0,
+      "DES_no_zero_fill": 0.3333333333333333,
+      "DES_tie_aware": 0.6666666666666666,
+      "DES_target_excluded": 0.0,
+      "PDS_target_excluded": null,
+      "PDS_target_excluded_n_valid": 0,
+      "des_target_hit_n": 2,
+      "des_zero_padding_overlap_n": 4,
+      "des_other_nonzero_overlap_n": 0,
+      "des_total_overlap_n": 6,
+      "des_target_hit_fraction": 1.0,
+      "DES_target_component": 0.3333333333333333,
+      "DES_zero_padding_component": 0.6666666666666666,
+      "DES_other_nonzero_component": 0.0,
+      "cosine_diagonal_mean": 0.7808688094421274,
+      "cosine_off_diagonal_mean": -0.312347523776851,
+      "cosine_diagonal_minus_off_diagonal": 1.0932163332189784
+    },
+    "target_excluded_PDS_values": [
+      null,
+      0.5
+    ],
+    "forced_inclusion": {
+      "forced_inclusion_absent_n": 2,
+      "forced_inclusion_pair_n": 4,
+      "forced_inclusion_frequency": 0.5
+    }
+  }
+}

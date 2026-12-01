@@ -5,9 +5,9 @@
 field-of-use restriction beyond the MIT terms below; commercial and
 non-academic reuse are permitted under those terms.
 
-> Author-name note: the copyright holder below is taken from the public OSF
-> contributor record of registration `8tzrq` (`ZHAO Mingpeng`). Confirm the
-> spelling, order and any additional copyright holders before submission.
+> The manuscript/creator metadata lists Long NGUYEN-HOANG, Qiao CHEN and
+> Mingpeng ZHAO. The copyright-holder line below was confirmed for this public
+> release and remains unchanged from the previous public version.
 
 ---
 
@@ -46,11 +46,11 @@ the model weights:
 | `data_manifest.csv` | 42 | 8 `VERIFIED_CC0`, 21 `VERIFIED_POLICY` | 13 `UNVERIFIED` → `BLOCKED_LICENCE`, excluded from analysis |
 | `model_manifest.csv` | 37 | 4 `VERIFIED_MIT`, 33 `VERIFIED_APACHE2` | 0 excluded |
 
-The **21 `VERIFIED_POLICY`** rows in `data_manifest.csv` were verified against
-the primary repository's stated policy, but the project's own rule requires
-institutional confirmation of the citation/reuse conditions before Table 1
-(`[[R1]]`) can be filled. Until that confirmation exists, `[[R1]]` stays a
-placeholder and those datasets are not claimed as cleared in the manuscript.
+The **21 `VERIFIED_POLICY`** rows in `data_manifest.csv` were checked against
+the primary repository's stated public-distribution/reuse policy. They do not
+constitute institutional legal clearance. The revised manuscript therefore uses
+conservative public-distribution/reuse-evidence wording in Table 1 and does not
+claim that institutional confirmation has been obtained.
 
 One licence-unclear mirror was excluded from the model set: the
 `VirtualCell2025/scGPT_human` image carried no licence declaration. The
@@ -61,14 +61,14 @@ per-file SHA256 in `model_manifest.csv`.
 ## AI-assistance disclosure
 
 Frontiers requires generative-AI use in writing or code development to be
-disclosed in the manuscript. This is an author statement and is **not**
-supplied by this repository. The manuscript `[[R9]]` slot remains unfilled
-until it is provided.
+disclosed in the manuscript. The revised working manuscript now includes a
+draft disclosure naming WorkBuddy 5.11.3, its source/provider, Kimi-K3.1-Pro,
+the purposes of use, and verification responsibilities. The authors must review
+and approve that statement before submission.
 
 ## Frozen evidence snapshot
 
-`results/w7_release_summary.json` is a byte-frozen 18 November 2026 record
-whose SHA256 is cited in manuscript section 3.6. Its
-`pending_author_actions` checklist is a historical snapshot of that date and
-is deliberately **not** rewritten when identifiers are filled, so the cited
-hash stays valid. Current status is documented in `release/README.md`.
+`results/w7_release_summary.json` is a byte-frozen 18 November 2026 historical
+record. Its `pending_author_actions` checklist describes that date only and is
+deliberately not rewritten. The current manuscript no longer cites its hash;
+current status is documented in `release/README.md`.

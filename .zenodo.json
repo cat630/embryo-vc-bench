@@ -1,16 +1,25 @@
 {
-  "title": "embryo-vc-bench: a preregistered, zero-wet-lab virtual-cell benchmark for early human embryo atlases",
-  "description": "Code and source data for a preregistered, zero-wet-lab benchmark of zero-shot single-cell foundation-model representations in early human embryo atlases. Frozen preregistered scores, mandatory naive baselines, permutation nulls, orthogonal validation, a reproducible release bundle and post hoc negative controls are included. No wet-lab experiment was performed; the shared latent developmental time axis was never fitted; H2 is reported as not confirmed as a uniform null, with partial evidence against, and not formally falsified. OSF preregistration: 10.17605/OSF.IO/8TZRQ.",
+  "title": "embryo-vc-bench: an auditable zero-shot gene-token ablation benchmark for early human embryo atlases",
+  "description": "Code and source data for a preregistered, zero-wet-lab evaluation of model-specific zero-shot gene-token ablation responses in early human embryo atlases and a same-dataset transductive CRISPRi differential-expression task. This release preserves frozen W5 outputs, adds W8/W9 post hoc construct-validity diagnostics, and supplies a separate versioned correction for constant training-mean DES/PDS permutation p-values. No wet-lab experiment was performed; the developmental-time axis was never fitted; H1/H3 were not tested; H2 remains not confirmed as a uniform null, with partial evidence against, and not formally falsified. OSF preregistration: 10.17605/OSF.IO/8TZRQ.",
   "creators": [
     {
-      "name": "Zhao, Mingpeng"
+      "name": "NGUYEN-HOANG, Long",
+      "affiliation": "Fetal Medicine Centre, Tam Anh HCMC General Hospital, Ho Chi Minh City, Vietnam"
+    },
+    {
+      "name": "CHEN, Qiao",
+      "affiliation": "Guangdong Provincial Fertility Hospital (Guangdong Provincial Reproductive Science Institute), NHC Key Laboratory of Male Reproduction and Genetics, Guangzhou 510600, China"
+    },
+    {
+      "name": "ZHAO, Mingpeng",
+      "affiliation": "Guangdong Provincial Fertility Hospital (Guangdong Provincial Reproductive Science Institute), NHC Key Laboratory of Male Reproduction and Genetics, Guangzhou 510600, China"
     }
   ],
   "license": "mit",
   "upload_type": "software",
   "access_right": "open",
-  "version": "0.1.1",
-  "publication_date": "2026-11-22",
+  "version": "0.2.0",
+  "publication_date": "2026-12-01",
   "keywords": [
     "virtual cell",
     "single-cell foundation model",
@@ -18,6 +27,20 @@
     "preregistered benchmark",
     "zero-shot evaluation",
     "negative and mixed results",
+    "construct validity",
+    "target-identity shortcut",
     "FAIR reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.17605/OSF.IO/8TZRQ",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/cat630/embryo-vc-bench",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
   ]
 }

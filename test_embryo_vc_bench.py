@@ -98,6 +98,18 @@ class TestInference(unittest.TestCase):
         self.assertLessEqual(p, 1.0)
         self.assertAlmostEqual(p, 0.01, places=2)  # perfect prediction is extreme
 
+    def test_constant_prediction_des_pds_permutation_pvalues_are_one(self):
+        # v0.2.0 correction: row-permuting truth cannot change DES or PDS when
+        # every prediction row is exactly identical. Tiny legacy floating-point
+        # summation differences must not become non-unit p-values.
+        rng = np.random.default_rng(22)
+        true = rng.normal(size=(10, 25))
+        pred = np.tile(np.linspace(-1.0, 1.0, 25), (10, 1))
+        for metric in (b.des_score, b.pds_score):
+            for seed in (0, 3, 7):
+                p = b.permutation_pvalue(metric, pred, true, B=99, seed=seed)
+                self.assertEqual(p, 1.0)
+
     def test_bootstrap_ci_ordered_and_covers_mean(self):
         x = [1.0, 1.1, 0.9, 1.05, 0.95]
         lo, hi = b.bootstrap_ci(x, B=500, seed=0)
